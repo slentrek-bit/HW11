@@ -1,0 +1,72 @@
+/*
+Program Name: Temperature Conversion Loop
+Purpose: Converts Celsius temperatures to Farenheit temperatures in a range of numbers
+Author: Shaun Entrekin
+Date Last Modified: 6/11/2026
+*/
+
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main()
+{
+    char choice;
+    int startTemp, endTemp;
+    double convertedTemp;
+
+    cout << "Temperature Conversion Table" << endl;
+
+    // Menu
+    cout << "Enter c (or C) to convert Fahrenheit to Celsius "
+         << "or f (or F) to convert Celsius to Fahrenheit: ";
+    cin >> choice;
+
+    cout << "Enter the starting temperature: ";
+    cin >> startTemp;
+
+    cout << "Enter the ending temperature: ";
+    cin >> endTemp;
+
+    // Check that the starting temperature is less than or equal to the ending temperature
+    if (startTemp > endTemp)
+    {
+        cout << "Error: Starting temperature must be less than or equal to ending temperature." << endl;
+        return 0;
+    }
+
+    cout << fixed << setprecision(1);
+
+    if (choice == 'F' || choice == 'f')
+    {
+        cout << endl;
+        cout << "Celsius  Fahrenheit" << endl;
+
+        for (int temp = startTemp; temp <= endTemp; temp++)
+        {
+            convertedTemp = (9.0 / 5.0) * temp + 32.0;
+
+            cout << setw(7) << temp
+                 << setw(12) << convertedTemp << endl;
+        }
+    }
+    else if (choice == 'C' || choice == 'c')
+    {
+        cout << endl;
+        cout << "Fahrenheit  Celsius" << endl;
+
+        for (int temp = startTemp; temp <= endTemp; temp++)
+        {
+            convertedTemp = (temp - 32.0) * 5.0 / 9.0;
+
+            cout << setw(10) << temp
+                 << setw(11) << convertedTemp << endl;
+        }
+    }
+    else
+    {
+        cout << "Error: Invalid menu selection." << endl;
+    }
+
+    return 0;
+}
